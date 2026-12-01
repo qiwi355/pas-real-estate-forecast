@@ -2,12 +2,16 @@ from __future__ import annotations
 
 import argparse
 import os
+import sqlite3
 import sys
 from pathlib import Path
 
 from .config import ConfigError, load_settings
 from .ingest import IngestAlreadyRunning, run_ingest
 from .journal import Journal
+from .mart import mart_summary
+from .processing import ProcessingError, run_processing
+from .schema_registry import SchemaError
 
 
 STATUS_RU = {"success": "записано", "skipped": "без изменений", "failed": "ошибка"}
@@ -94,6 +98,72 @@ def command_watermarks(args: argparse.Namespace) -> int:
     return 0
 
 
+def command_process(args: argparse.Namespace) -> int:
+    settings = load_settings(args.config)
+    try:
+        result = run_processing(settings, force=args.force)
+    except (ProcessingError, SchemaError, OSError, sqlite3.Error) as exc:
+        print(f"Ошибка обработки: {exc}", file=sys.stderr)
+        return 1
+    labels = {"written": "записано", "skipped": "без изменений"}
+    print(f"Запуск обработки: {result['run_id']}")
+    for event in result["events"]:
+        print(
+            f"[{labels.get(event['status'], event['status'])}] {event['layer']} / {event['object']}: "
+            f"{event['rows']} строк"
+        )
+    print(
+        f"Итог: bronze={result['bronze_rows']}; silver={result['silver_rows']}; "
+        f"отклонено={result['rejected_rows']}; gold={result['gold_rows']}; "
+        f"с целевой ценой={result['target_rows']}; точные повторы={result['duplicate_rows']}"
+    )
+    print(f"Витрина: {result['database']}")
+    return 0
+
+
+def command_mart(args: argparse.Namespace) -> int:
+    settings = load_settings(args.config)
+    database = Path(settings["paths"]["gold_dir"]) / "pas_mart.sqlite"
+    try:
+        summary = mart_summary(database, top=args.top)
+    except (FileNotFoundError, sqlite3.Error) as exc:
+        raise ConfigError(str(exc)) from exc
+    print(f"Витрина: {summary['rows']} строк; районов: {summary['neighborhoods']}; периодов: {summary['periods']}")
+    print(f"Диапазон: {summary['first_period']} — {summary['last_period']}")
+    print(f"Строк с целевой ценой: {summary['target_rows']}; с макропоказателем: {summary['macro_rows']}")
+    average = summary["average_price_sqm"]
+    print(f"Средняя цена по непустым ячейкам: {average:.2f} $/м²" if average is not None else "Целевых цен нет")
+    if summary["top_latest"]:
+        print("Наибольшие цены в последнем периоде:")
+        for row in summary["top_latest"]:
+            print(f"  {row['region_name']}: {row['median_new_listing_price_sqm_usd']:.2f} $/м²")
+    return 0
+
+
+def command_schema(args: argparse.Namespace) -> int:
+    settings = load_settings(args.config)
+    database = Path(settings["paths"]["processing_journal"])
+    if not database.is_file():
+        raise ConfigError("Реестр схемы пуст: сначала выполните python -m pas process")
+    connection = sqlite3.connect(database)
+    connection.row_factory = sqlite3.Row
+    try:
+        rows = connection.execute(
+            "SELECT * FROM schema_history ORDER BY event_id DESC LIMIT ?", (args.limit,)
+        ).fetchall()
+    finally:
+        connection.close()
+    if not rows:
+        print("История схемы пуста")
+        return 0
+    for row in rows:
+        print(
+            f"{row['created_at']} | {row['object_name']} | версия {row['version']} | "
+            f"{row['event_type']} | {row['status']} | {row['details_json']}"
+        )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m pas", description="Загрузка источников ПАС")
     parser.add_argument("--config", default=os.getenv("PAS_CONFIG", "config/settings.yaml"))
@@ -106,6 +176,15 @@ def build_parser() -> argparse.ArgumentParser:
     journal.set_defaults(handler=command_journal)
     watermarks = sub.add_parser("watermarks", help="Показать реестр текущих партий")
     watermarks.set_defaults(handler=command_watermarks)
+    process = sub.add_parser("process", help="Построить слои bronze, silver и аналитическую витрину gold")
+    process.add_argument("--force", action="store_true", help="Пересобрать объекты даже при неизменных входах")
+    process.set_defaults(handler=command_process)
+    mart = sub.add_parser("mart", help="Показать объём и основные показатели витрины")
+    mart.add_argument("--top", type=int, default=5, help="Число районов в кратком рейтинге")
+    mart.set_defaults(handler=command_mart)
+    schema = sub.add_parser("schema", help="Показать историю контрактов и версий схемы")
+    schema.add_argument("--limit", type=int, default=50)
+    schema.set_defaults(handler=command_schema)
     return parser
 
 

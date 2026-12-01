@@ -78,6 +78,11 @@ def load_settings(path: str | Path = "config/settings.yaml") -> dict[str, Any]:
     _set_if_env(settings, "PAS_RAW_DIR", ("paths", "raw_dir"))
     _set_if_env(settings, "PAS_JOURNAL", ("paths", "journal"))
     _set_if_env(settings, "PAS_LOCK", ("paths", "lock"))
+    _set_if_env(settings, "PAS_BRONZE_DIR", ("paths", "bronze_dir"))
+    _set_if_env(settings, "PAS_SILVER_DIR", ("paths", "silver_dir"))
+    _set_if_env(settings, "PAS_GOLD_DIR", ("paths", "gold_dir"))
+    _set_if_env(settings, "PAS_PROCESSING_JOURNAL", ("paths", "processing_journal"))
+    _set_if_env(settings, "PAS_PROCESS_LOCK", ("paths", "process_lock"))
 
     for section in ("http", "paths", "sources"):
         if section not in settings:

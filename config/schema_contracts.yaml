@@ -1,0 +1,50 @@
+# Контракты входных данных. Новые поля совместимы; удаление обязательного
+# поля или полная смена семейства типа останавливает публикацию слоёв.
+objects:
+  redfin:
+    format: csv
+    required_columns:
+      - LAST UPDATED
+      - FREQUENCY
+      - PERIOD BEGIN
+      - PERIOD END
+      - REGION ID
+      - REGION TYPE
+      - REGION NAME
+      - METRO
+      - NEW LISTINGS
+      - ACTIVE LISTINGS
+      - INVENTORY
+      - MEDIAN NEW LISTING PRICE PER SQ.FT. ($)
+    types:
+      LAST UPDATED: date
+      FREQUENCY: string
+      PERIOD BEGIN: date
+      PERIOD END: date
+      REGION ID: string
+      REGION TYPE: string
+      REGION NAME: string
+      METRO: string
+      NEW LISTINGS: number
+      ACTIVE LISTINGS: number
+      INVENTORY: number
+      MEDIAN NEW LISTING PRICE PER SQ.FT. ($): number
+
+  world_bank:
+    format: flattened_json
+    required_columns:
+      - date
+      - countryiso3code
+      - value
+      - indicator.id
+      - indicator.value
+      - country.id
+      - country.value
+    types:
+      date: integer
+      countryiso3code: string
+      value: number
+      indicator.id: string
+      indicator.value: string
+      country.id: string
+      country.value: string

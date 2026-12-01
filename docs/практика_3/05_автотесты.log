@@ -1,0 +1,27 @@
+
+$ python3 -m unittest discover -s tests -v
+test_does_not_retry_404 (test_ingestion.HttpTests.test_does_not_retry_404) ... ok
+test_rejects_oversized_response (test_ingestion.HttpTests.test_rejects_oversized_response) ... ok
+test_retries_429_and_uses_second_response (test_ingestion.HttpTests.test_retries_429_and_uses_second_response) ... ok
+test_repeat_is_idempotent_and_change_creates_version (test_ingestion.JournalTests.test_repeat_is_idempotent_and_change_creates_version) ... ok
+test_running_run_is_marked_interrupted (test_ingestion.JournalTests.test_running_run_is_marked_interrupted) ... ok
+test_enabled_census_requires_key (test_ingestion.PipelineTests.test_enabled_census_requires_key) ... ok
+test_source_failure_does_not_stop_other_source (test_ingestion.PipelineTests.test_source_failure_does_not_stop_other_source) ... ok
+test_fred_filters_and_splits_months (test_ingestion.SourceTests.test_fred_filters_and_splits_months) ... ok
+test_redfin_excludes_period_whose_end_exceeds_limit (test_ingestion.SourceTests.test_redfin_excludes_period_whose_end_exceeds_limit) ... ok
+test_redfin_filters_metro_and_rolling_periods (test_ingestion.SourceTests.test_redfin_filters_metro_and_rolling_periods) ... ok
+test_world_bank_validates_json (test_ingestion.SourceTests.test_world_bank_validates_json) ... ok
+test_compatible_extra_column_increments_schema_version (test_processing.ProcessingTestCase.test_compatible_extra_column_increments_schema_version) ... ok
+test_end_to_end_conversion_entity_resolution_and_macro_join (test_processing.ProcessingTestCase.test_end_to_end_conversion_entity_resolution_and_macro_join) ... ok
+test_invalid_values_and_conflicts_are_rejected (test_processing.ProcessingTestCase.test_invalid_values_and_conflicts_are_rejected) ... ok
+test_macro_is_not_backfilled_from_another_year (test_processing.ProcessingTestCase.test_macro_is_not_backfilled_from_another_year) ... ok
+test_missing_gold_output_is_rebuilt_without_rebuilding_bronze (test_processing.ProcessingTestCase.test_missing_gold_output_is_rebuilt_without_rebuilding_bronze) ... ok
+test_missing_required_column_stops_before_bronze (test_processing.ProcessingTestCase.test_missing_required_column_stops_before_bronze) ... ok
+test_new_period_rebuilds_only_new_bronze_and_derived_layers (test_processing.ProcessingTestCase.test_new_period_rebuilds_only_new_bronze_and_derived_layers) ... ok
+test_repeat_is_idempotent_and_force_rebuilds (test_processing.ProcessingTestCase.test_repeat_is_idempotent_and_force_rebuilds) ... ok
+test_transform_version_rebuilds_silver_and_gold_not_bronze (test_processing.ProcessingTestCase.test_transform_version_rebuilds_silver_and_gold_not_bronze) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.276s
+
+OK

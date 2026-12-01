@@ -1,0 +1,17 @@
+$ python3 -m pas process --force
+Запуск обработки: 64d56230bd694ea687ad51fbf79a7e7c
+[записано] bronze / redfin/period_begin=2026-06-01: 512 строк
+[записано] bronze / redfin/period_begin=2026-07-01: 511 строк
+[записано] bronze / redfin/period_begin=2026-08-01: 510 строк
+[записано] bronze / world_bank/year=2020: 1 строк
+[записано] bronze / world_bank/year=2021: 1 строк
+[записано] bronze / world_bank/year=2022: 1 строк
+[записано] bronze / world_bank/year=2023: 1 строк
+[записано] bronze / world_bank/year=2024: 1 строк
+[записано] silver / redfin_market: 1533 строк
+[записано] silver / redfin_rejects: 0 строк
+[записано] silver / world_bank_macro: 5 строк
+[записано] silver / world_bank_rejects: 0 строк
+[записано] gold / neighborhood_period: 1533 строк
+Итог: bronze=1538; silver=1538; отклонено=0; gold=1533; с целевой ценой=1454; точные повторы=0
+Витрина: data/gold/pas_mart.sqlite
