@@ -1,0 +1,58 @@
+project:
+  name: pas-real-estate-forecast
+  variant: 22
+
+http:
+  timeout_connect: 10
+  timeout_read: 15
+  retries: 3
+  backoff_seconds: 0.5
+  max_retry_after_seconds: 10
+  max_response_bytes: 134217728
+  user_agent: "pas-real-estate-forecast/1.0 (educational project)"
+
+paths:
+  raw_dir: data/raw
+  journal: data/meta/load_journal.sqlite
+  lock: data/meta/ingest.lock
+
+sources:
+  redfin:
+    enabled: true
+    url: "https://redfin-public-data.s3.us-west-2.amazonaws.com/redfin_data_center/housing_market/monthly/nbhds_in_top_50_metros.csv"
+    metro: "New York, NY metro area"
+    start_date: "2026-06-01"
+    end_date: null
+    range_start_bytes: 8388608
+    range_max_bytes: 67108864
+
+  fred:
+    enabled: true
+    url: "https://fred.stlouisfed.org/graph/fredgraph.csv"
+    series: MORTGAGE30US
+    start_date: "2026-01-01"
+    end_date: null
+
+  world_bank:
+    enabled: true
+    url: "https://api.worldbank.org/v2"
+    country: USA
+    indicator: FP.CPI.TOTL.ZG
+    start_year: 2020
+    end_year: 2024
+
+  # Census API требует бесплатный ключ. Он не хранится в репозитории.
+  # Включение: PAS_CENSUS_ENABLED=true, ключ: CENSUS_API_KEY.
+  census:
+    enabled: false
+    url: "https://api.census.gov/data"
+    year: 2024
+    state: "36"
+    counties: ["005", "047", "061", "081", "085"]
+    variables:
+      - B19013_001E  # Медианный доход домохозяйства
+      - B25077_001E  # Медианная стоимость жилья собственника
+      - B25064_001E  # Медианная валовая арендная плата
+      - B25003_002E  # Жильё собственников
+      - B25003_003E  # Арендуемое жильё
+    api_key: null

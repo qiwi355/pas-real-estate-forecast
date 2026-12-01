@@ -1,0 +1,11 @@
+Запуск: 3965ed5406d94a7d8c3137d908a22724
+Источники: redfin, world_bank
+[записано] redfin / period_begin=2026-07-01: 511 строк, 220.7 КиБ, версия 1, new_partition
+[записано] redfin / period_begin=2026-06-01: 512 строк, 221.2 КиБ, версия 1, new_partition
+[записано] world_bank / year=2020: 1 строк, 324 Б, версия 1, new_partition
+[записано] world_bank / year=2021: 1 строк, 324 Б, версия 1, new_partition
+[записано] world_bank / year=2022: 1 строк, 324 Б, версия 1, new_partition
+[записано] world_bank / year=2023: 1 строк, 324 Б, версия 1, new_partition
+Итог: success; записано партий: 6; без изменений: 0; ошибок: 0; новых строк: 1027; записано: 443.2 КиБ
+Журнал: data/meta/load_journal.sqlite
+Код возврата: 0

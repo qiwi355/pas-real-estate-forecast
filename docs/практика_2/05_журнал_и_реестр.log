@@ -1,0 +1,35 @@
+=== РЕЕСТР ПАРТИЙ ===
+redfin: партий=3, строк=1533, диапазон=period_begin=2026-06-01 … period_begin=2026-08-01, объём=669.0 КиБ
+world_bank: партий=5, строк=5, диапазон=year=2020 … year=2024, объём=1.6 КиБ
+
+=== ЖУРНАЛ ЗАПУСКОВ И ОПЕРАЦИЙ ===
+ПОСЛЕДНИЕ ЗАПУСКИ
+2026-12-01T15:13:46+00:00 | e421ccc79ee4 | partial | success=0 skipped=8 failed=1
+2026-12-01T15:13:07+00:00 | c6848ff21648 | success | success=2 skipped=6 failed=0
+2026-12-01T15:12:40+00:00 | cc42468ba0a0 | success | success=0 skipped=6 failed=0
+2026-12-01T15:12:11+00:00 | 3965ed5406d9 | success | success=6 skipped=0 failed=0
+
+ПОСЛЕДНИЕ ОПЕРАЦИИ
+2026-12-01T15:14:52+00:00 | e421ccc79ee4 | world_bank | year=2021 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:14:52+00:00 | e421ccc79ee4 | world_bank | year=2022 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:14:52+00:00 | e421ccc79ee4 | world_bank | year=2023 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:14:52+00:00 | e421ccc79ee4 | world_bank | year=2024 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:14:51+00:00 | e421ccc79ee4 | world_bank | year=2020 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:14:02+00:00 | e421ccc79ee4 | fred | fetch | failed | rows=0 | bytes=0 | timeout
+2026-12-01T15:13:46+00:00 | e421ccc79ee4 | redfin | period_begin=2026-06-01 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:13:46+00:00 | e421ccc79ee4 | redfin | period_begin=2026-07-01 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:13:46+00:00 | e421ccc79ee4 | redfin | period_begin=2026-08-01 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:13:25+00:00 | c6848ff21648 | world_bank | year=2022 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:13:25+00:00 | c6848ff21648 | world_bank | year=2023 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:13:25+00:00 | c6848ff21648 | world_bank | year=2024 | success | rows=1 | bytes=324 | 
+2026-12-01T15:13:24+00:00 | c6848ff21648 | world_bank | year=2021 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:13:23+00:00 | c6848ff21648 | world_bank | year=2020 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:13:07+00:00 | c6848ff21648 | redfin | period_begin=2026-06-01 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:13:07+00:00 | c6848ff21648 | redfin | period_begin=2026-07-01 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:13:07+00:00 | c6848ff21648 | redfin | period_begin=2026-08-01 | success | rows=510 | bytes=232479 | 
+2026-12-01T15:12:57+00:00 | cc42468ba0a0 | world_bank | year=2023 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:12:56+00:00 | cc42468ba0a0 | world_bank | year=2021 | skipped | rows=0 | bytes=0 | 
+2026-12-01T15:12:56+00:00 | cc42468ba0a0 | world_bank | year=2022 | skipped | rows=0 | bytes=0 | 
+
+=== КОНТРОЛЬ ПОПЫТОК FRED ===
+run_id=e421ccc79ee44d4abe924ad4c2ee76d4; status=failed; attempts=3; error_type=timeout

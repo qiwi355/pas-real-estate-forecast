@@ -1,0 +1,25 @@
+# Данные и журналы создаются локально командой ingest
+data/
+*.sqlite
+*.sqlite-*
+
+# Секреты и локальное окружение
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# OS и редакторы
+.DS_Store
+.idea/
+.vscode/
+
+# Временные файлы отчётов
+~$*
